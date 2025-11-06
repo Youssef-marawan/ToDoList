@@ -1,0 +1,29 @@
+﻿<form method="post" enctype="multipart/form-data">
+
+
+    <div class="mb-3">
+        <label for="taskName" class="form-label">Task Name</label>
+        <input type="text" class="form-control" id="taskName" name="TaskName" placeholder="Enter task name" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="Description" rows="3" placeholder="Enter description"></textarea>
+    </div>
+
+
+    <div class="mb-3">
+        <label for="deadline" class="form-label">Deadline</label>
+        <input type="date" class="form-control" id="deadline" name="DeadLine" required>
+    </div>
+
+
+    <div class="mb-3">
+        <label for="file" class="form-label">Attach File</label>
+        <input type="file" class="form-control" id="file" name="File" accept=".pdf">
+    </div>
+
+
+    <button type="submit" class="btn btn-dark w-10">Create</button>
+</form>
+

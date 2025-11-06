@@ -1,0 +1,40 @@
+﻿@model Item
+<form method="post" enctype="multipart/form-data">
+
+
+    <div class="mb-3">
+        <label for="taskName" class="form-label">Task Name</label>
+        <input type="text" class="form-control" id="taskName" name="TaskName" placeholder="Enter task name" required value="@Model.TaskName">
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="Description" rows="3" placeholder="Enter description" >@Model.Description</textarea>
+    </div>
+
+
+    <div class="mb-3">
+        <label for="deadline" class="form-label">Deadline</label>
+        <input type="date" class="form-control" id="deadline" name="DeadLine" required value="@Model.DeadLine.ToString("yyyy-MM-dd")">
+    </div>
+
+
+    <div class="mb-3">
+        <label for="file" class="form-label">Attach File</label>
+        <input type="file" class="form-control" id="file" name="File" accept=".pdf" value="@Model.File">
+        @if (!string.IsNullOrEmpty(Model.File))
+        {
+            <div class="mt-2">
+                <small class="text-muted">
+                    Current File:
+                    <a href="~/Files/@Model.File" target="_blank">@Model.File</a>
+                </small>
+            </div>
+        }
+    </div>
+
+
+    <button type="submit" class="btn btn-dark w-10">Update</button>
+</form>
+
+

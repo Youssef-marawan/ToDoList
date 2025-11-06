@@ -1,0 +1,93 @@
+﻿@model IEnumerable<Item>
+
+@{
+    int index = 1;
+}
+@section Scripts {
+    
+        @if (@TempData["success-message"] is not null)
+        {
+        <script>
+            toastr.success('@TempData["success-message"]',{ timeOut: 5000 })
+        </script>
+        }
+        
+}
+
+
+<p>Welcome, @Context.Request.Cookies["UserName"]</p>
+<a href="/User/Item/CreateItem" class="btn btn-primary " tabindex="-1" role="button" aria-disabled="true">Add New Task</a>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">TaskName</th>
+            <th scope="col">Description</th>
+            <th scope="col">DeadLine</th>
+            <th scope="col">File</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+       
+            @foreach(var item in Model)
+            {
+            <tr>
+                <th scope="row">@index</th>
+                <td>@item.TaskName</td>
+                <td>@item.Description</td>
+                <td>@item.DeadLine</td>
+                <td><a href="~/Files/@item.File" download class="btn btn-link" >@item.File</a></td>
+                <td>
+                    <a href="/User/Item/Edit?id=@item.Id"  class="btn btn-sm btn-primary" >Edit</a>
+                    <a href="/User/Item/Delete?id=@item.Id" class="btn btn-sm btn-danger btn-delete">Delete</a>
+                </td>
+                @{index++;}
+            </tr>
+            }
+
+
+            
+        
+      
+    </tbody>
+
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const url = this.getAttribute("href");
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "This action cannot be undone!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: "Deleted!",
+                            text: "Your file has been deleted.",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = url;
+                        });
+                    }
+                });
+            });
+        });
+    });
+</script>
